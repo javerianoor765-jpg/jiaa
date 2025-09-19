@@ -1,0 +1,83 @@
+# birthday_game.py
+import streamlit as st
+import random
+
+# Page config
+st.set_page_config(page_title="Birthday Adventure 🎂", page_icon="🎉")
+
+name = "Mere Pyare Hamza"
+hearts = ["❤️","💖","💞","💕","💗"]
+symbols = hearts + ["🎉","🍰","💋"]
+
+st.title("🎂 Welcome to your Secret Birthday Adventure! 🎂")
+
+# Step tracker
+if "step" not in st.session_state:
+    st.session_state.step = 0
+
+# Step logic
+if st.session_state.step == 0:
+    user_input = st.text_input("Type 'hi' to begin 👇")
+    if user_input.lower() == "hi":
+        st.session_state.step = 1
+        st.experimental_rerun()  # works in most versions
+
+elif st.session_state.step == 1:
+    st.success(f"🎉 Yay! You did it, {name}! 🥰")
+    st.write("You find yourself at the entrance of a magical forest 🌳✨")
+    if st.button("Enter the forest"):
+        st.session_state.step = 2
+        st.experimental_rerun()
+
+elif st.session_state.step == 2:
+    st.info("A troll blocks your way! 🧌 He asks a riddle:")
+    st.write("👉 'What has to be broken before you can use it?'")
+    answer = st.text_input("Your answer:")
+    if answer.lower() == "egg":
+        st.balloons()
+        st.success("Correct! The troll lets you pass 🎉")
+        st.session_state.step = 3
+        st.experimental_rerun()
+    elif answer != "":
+        st.error("Wrong answer! Try again 😉")
+
+elif st.session_state.step == 3:
+    st.write("🌸 You reach a garden full of roses. One rose hides a clue.")
+    choice = st.radio("Which rose will you pick?", ["Red 🌹", "Blue 🌹", "Golden 🌹"])
+    if choice == "Golden 🌹":
+        st.success("You found the hidden clue! 🏆")
+        st.session_state.step = 4
+        st.experimental_rerun()
+
+elif st.session_state.step == 4:
+    st.write("🎈 Balloons float around you. Pop one for a surprise!")
+    balloon = st.radio("Which balloon do you pop?", ["Pink 🎈", "Yellow 🎈", "Purple 🎈"])
+    if balloon in ["Pink 🎈", "Yellow 🎈", "Purple 🎈"]:
+        st.success("Surprise! 💖")
+        st.session_state.step = 5
+        st.experimental_rerun()
+
+elif st.session_state.step == 5:
+    st.write("🌈 You reach a rainbow with two paths.")
+    path = st.radio("Which way will you go?", ["Left ➡️", "Right ➡️"])
+    if path in ["Left ➡️", "Right ➡️"]:
+        st.success("Adventure continues! ✨")
+        st.session_state.step = 6
+        st.experimental_rerun()
+
+elif st.session_state.step == 6:
+    st.write("🏰 At the end, two treasure chests appear.")
+    chest = st.radio("Which chest will you open?", ["Golden 🏆", "Silver 🥈"])
+    if chest in ["Golden 🏆", "Silver 🥈"]:
+        st.balloons()
+        st.success("💖 Surprise! Happy Birthday! 💖")
+        st.session_state.step = 7
+        st.experimental_rerun()
+
+elif st.session_state.step == 7:
+    st.snow()
+    st.balloons()
+    st.markdown("## 🎉🎉 Final Surprise! 🎉🎉")
+    st.markdown(f"### 🥳 Happy Birthday, {name}! 🥳")
+    st.markdown("Lots of hugs 🤗, kisses 💋, and endless love 💖")
+    st.markdown("Forever yours 💕")
